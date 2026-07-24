@@ -3,7 +3,7 @@ import { faker } from '@faker-js/faker';
 import Product from '../models/product';
 import BadRequestError from '../errors/bad-request-error';
 
-export const createOrder = async (req: Request, res: Response, next: NextFunction) => {
+const createOrder = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { total, items } = req.body;
 
@@ -33,3 +33,5 @@ export const createOrder = async (req: Request, res: Response, next: NextFunctio
     return next(error);
   }
 };
+
+export default createOrder;

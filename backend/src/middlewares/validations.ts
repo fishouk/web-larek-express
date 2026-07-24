@@ -4,12 +4,12 @@ export const validateProductBody = celebrate({
   body: Joi.object().keys({
     title: Joi.string().required().min(2).max(30),
     image: Joi.object().keys({
-      fileName: Joi.string().required(),
-      originalName: Joi.string().required(),
+      fileName: Joi.string().required().min(2).max(200),
+      originalName: Joi.string().required().min(2).max(200),
     }).required(),
-    category: Joi.string().required(),
-    description: Joi.string().optional().allow(''),
-    price: Joi.number().allow(null).optional(),
+    category: Joi.string().required().min(2).max(30),
+    description: Joi.string().optional().min(2).max(1000),
+    price: Joi.number().min(0).allow(null).optional(),
   }),
 });
 

@@ -26,7 +26,7 @@ services:
       - backend/.env
     volumes:
       - ./backend/src:/app/src
-      - ./backend/public:/app/public
+      - public:/app/src/public
     ports:
       - 3000:3000
     networks:
@@ -41,7 +41,7 @@ services:
       - 80:80
     volumes:
       - frontend:/var/app
-      - ./backend/public:/var/public
+      - public:/var/public
     depends_on:
       - frontend
       - backend
@@ -50,6 +50,7 @@ services:
 
 volumes:
   frontend:
+  public:
   db:
 
 networks:
